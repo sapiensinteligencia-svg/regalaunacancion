@@ -1,0 +1,246 @@
+
+   /* Carga fuente Playfair Display */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&display=swap');
+
+/* ═══════════════════════════════════════════════════════════════
+   Regala Una Canción — Sistema de diseño
+   Paleta: lavanda + magenta + azul medianoche
+   ═══════════════════════════════════════════════════════════════ */
+
+
+
+:root {
+  /* Fondos */
+  --bg: #0F0B1F;           /* Azul medianoche profundo */
+  --bg-card: #1A1530;      /* Morado oscuro card */
+  --bg-input: #251E40;     /* Input field */
+
+  /* Acentos principales */
+  --accent: #B794F6;       /* Lavanda */
+  --accent-d: #9F7AEA;     /* Lavanda oscura */
+  --accent-l: #D6BCFA;     /* Lavanda clara */
+
+  --pink: #EC4899;         /* Magenta */
+  --pink-d: #DB2777;       /* Magenta oscuro */
+
+  /* Texto */
+  --cream: #F5F0FF;        /* Texto principal */
+  --muted: #6B5B95;        /* Texto secundario */
+  --muted-l: #9080C0;      /* Texto medium */
+
+  /* Bordes */
+  --border: rgba(183, 148, 246, 0.15);
+  --border-l: rgba(183, 148, 246, 0.25);
+
+  /* WhatsApp */
+  --wa: #25D366;
+
+  /* Gradientes */
+  --gradient-main: linear-gradient(135deg, #B794F6 0%, #EC4899 100%);
+  --gradient-soft: linear-gradient(135deg, rgba(183, 148, 246, 0.15), rgba(236, 72, 153, 0.15));
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+}
+
+.font-serif {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+
+
+
+/* Screens */
+.screen {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.card-gold {
+  background: var(--bg-card);
+  border: 1.5px solid var(--accent);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 10px 40px rgba(183, 148, 246, 0.15);
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 14px 24px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-gold {
+  background: var(--gradient-main);
+  color: white;
+  box-shadow: 0 6px 20px rgba(183, 148, 246, 0.3);
+}
+
+.btn-gold:hover:not(:disabled) {
+  box-shadow: 0 8px 28px rgba(183, 148, 246, 0.5);
+}
+
+.btn-wa {
+  background: var(--wa);
+  color: white;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Inputs */
+.input, textarea.input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 12px 16px;
+  border-radius: 12px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input:focus, textarea.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(183, 148, 246, 0.15);
+}
+
+.input::placeholder, textarea.input::placeholder {
+  color: var(--muted);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(183, 148, 246, 0.2);
+  border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(183, 148, 246, 0.4);
+}
+
+/* WhatsApp floating button */
+.wa-fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--wa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+  z-index: 100;
+  transition: transform 0.2s;
+}
+
+.wa-fab:hover {
+  transform: scale(1.08);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Mobile-first responsive */
+@media (max-width: 480px) {
+  .card-gold {
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  .btn {
+    font-size: 0.92rem;
+    padding: 13px 20px;
+  }
+}
